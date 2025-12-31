@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Whiteboard</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial;
+        }
+
+
+        #toolbar {
+
+            gap: 15px;
+            display: flex;
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: rgba(182, 87, 161, 0.55);
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.477);
+            z-index: 1000;
+        }
+
+        #toolbar>* {
+
+            display: block;
+            margin-bottom: 2px;
+            width: 120px;
+        }
+
+        .he {
+            
+
+            justify-content: center;
+            font-family: "Cause", cursive;
+            font-optical-sizing: auto;
+            font-weight: bolder;
+            font-style: normal;
+            font-size: medium;
+
+
+            padding: 10px 10px;
+            border-radius: 15px;
+            background: #3f044fb0;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.564);
+        }
+        #board{
+            border: 11px solid black;
+            height: 100vh;
+            width: 100vw;
+            
+        }
+        #color{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding:2px ;
+        }
+    </style>
+    
+</head>
+
+<body>
+
+    <div id="toolbar">
+        <select id="tool" class="he">
+            <option value="pencil">Pencil</option>
+            <option value="line">Line</option>
+            <option value="rect">Rectangle</option>
+            <option value="circle">Circle</option>
+            <option value="eraser">Eraser</option>
+        </select>
+
+        <input type="color" id="color" class="he">
+        <input type="range" id="size" min="1" max="20" value="4">
+
+        <button id="undo" class="he">Undo</button>
+        <button id="redo" class="he">Redo</button>
+
+        <button id="clear" class="he">Clear</button>
+        <button id="save" class="he">Save</button>
+        <button id="load" class="he">Load</button>
+        <button id="download" class="he">Download</button>
+    </div>
+
+    <canvas id="board"></canvas>
+    <script src="/socket.io/socket.io.js"></script>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
